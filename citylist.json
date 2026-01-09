@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "openaq-api-simulata",
+    "page": 1,
+    "limit": 6,
+    "found": 6
+  },
+  "results": [
+    {
+      "id": 1001,
+      "name": "Torino - Piazza Castello",
+      "city": "Torino",
+      "coordinates": { "latitude": 45.0703, "longitude": 7.6864 },
+      "currentAQI": 78,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T22:00:00Z"
+    },
+    {
+      "id": 1002,
+      "name": "Torino - Corso Regina",
+      "city": "Torino",
+      "coordinates": { "latitude": 45.0764, "longitude": 7.6659 },
+      "currentAQI": 92,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T22:05:00Z"
+    },
+    {
+      "id": 2001,
+      "name": "Milano - Duomo",
+      "city": "Milano",
+      "coordinates": { "latitude": 45.4642, "longitude": 9.19 },
+      "currentAQI": 145,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T21:55:00Z"
+    },
+    {
+      "id": 2002,
+      "name": "Milano - Via Senato",
+      "city": "Milano",
+      "coordinates": { "latitude": 45.465, "longitude": 9.185 },
+      "currentAQI": 132,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T22:02:00Z"
+    },
+    {
+      "id": 3001,
+      "name": "Roma - Piazza Navona",
+      "city": "Roma",
+      "coordinates": { "latitude": 41.8955, "longitude": 12.4763 },
+      "currentAQI": 56,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T21:58:00Z"
+    },
+    {
+      "id": 3002,
+      "name": "Roma - Colosseo",
+      "city": "Roma",
+      "coordinates": { "latitude": 41.8902, "longitude": 12.4922 },
+      "currentAQI": 68,
+      "parameter": "pm25",
+      "lastUpdated": "2026-01-09T22:00:00Z"
+    }
+  ]
+}
