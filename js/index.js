@@ -15,34 +15,34 @@ function creaElemento(tag, options = {}) {
     for (const [chiave, valore] of Object.entries(options.attributi)) {
       elemento.setAttribute(chiave, valore);
     }
-    } return elemento;
-};
+  }
+  return elemento;
+}
 
 async function getListaCitta(nomeCitta) {
   const url = "citylist.json";
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Api ${response.status}`);
-    const data = await response.json();
+    let data = await response.json();
     return data.results
       .filter((loc) => loc.city === nomeCitta)
       .map((loc) => ({
-        id: loc.id,
-        name: loc.name,
-        city: loc.city,
-        currentAQI: loc.currentAQI,
-      }));
-
+      id: loc.id,
+      name: loc.name,
+      currentAQI: loc.currentAQI
+    }));
   } catch (error) {
-    console.warn(`Fallback per ${nomeCitta}:`, error.message);
-  } return [{
-    id: `Finto - ${nomeCitta}`,
-    name: `${nomeCitta} - Demo`,
-    city: nomeCitta
-  }]
+    console.warn(`Errore per ${nomeCitta}:`, error.message);
+  }
 }
-
-
+getListaCitta("Milano").then((stazioni) => {
+  console.log("STAZIONI:", stazioni);
+  console.log("PRIMA:", stazioni[0]);
+  console.log("ID:", stazioni[0]?.id);
+  console.log("NAME:", stazioni[0]?.name);
+  console.log("AQI:", stazioni[0]?.currentAQI); // ← undefined?
+});
 
 const titolo = creaElemento("h1", { text: "Monitor Qualità Aria", padre: app });
 const listaCitta = creaElemento("ul", {
@@ -50,18 +50,4 @@ const listaCitta = creaElemento("ul", {
   classi: ["lista-citta"],
   padre: app,
 });
-async function renderListaCitta(nomeCitta) {
-  const stazioni = await getListaCitta(nomeCitta);
-  const ul = document.querySelector(".lista-citta");
-  ul.innerHTML = "";
-
-  const li = creaElemento("li", {
-    attributi: { dataLocationId: stazione.id
-  },
-    
-  })
-}
-
-getListaCitta("Torino").then(console.log);
-
 
